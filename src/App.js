@@ -4,7 +4,6 @@ import AddExpense from "./AddExpense";
 import Summary from "./Summary";
 import ExpenseList from "./ExpenseList";
 import { useState } from "react";
-import Filter from "./Filter";
 import data from "./data";
 
 function App() {
