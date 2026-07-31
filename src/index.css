@@ -1,0 +1,356 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  background-color: #5e51d1;
+  padding: 20px;
+  color: white;
+  gap: 15px;
+  border-radius: 10px 10px 0 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  padding: 15px;
+}
+
+.sidebar {
+  border: 3px solid #f3f5f9;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.expense-list {
+  border: 3px solid #f3f5f9;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+h2 {
+  margin-bottom: 1rem;
+}
+
+.add-input {
+  width: 100%;
+  margin-bottom: 1rem;
+  outline: none;
+  height: 50px;
+  border-radius: 7px;
+  border: 2px solid #f3f5f9;
+  box-sizing: border-box;
+  padding-left: 20px;
+}
+
+.add-input::placeholder {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-weight: 400;
+  color: #a1a1a1;
+}
+.filter-input {
+  width: 100%;
+  outline: none;
+  height: 50px;
+  border-radius: 7px;
+  border: 2px solid #f3f5f9;
+  box-sizing: border-box;
+  padding-left: 20px;
+}
+
+.filter-input::placeholder {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-weight: 400;
+  color: #a1a1a1;
+}
+
+.add-select {
+  width: 100%;
+  margin-bottom: 1rem;
+  outline: none;
+  height: 50px;
+  border-radius: 7px;
+  border: 2px solid #f3f5f9;
+  box-sizing: border-box;
+  padding-left: 20px;
+}
+
+.add-Btn, .clear-filter button {
+  padding: 14px 24px;
+  width: 100%;
+  background-color: #5e51d1;
+  color: #f3f5f9;
+  border-radius: 7px;
+  border: none;
+}
+
+hr {
+  margin: 2rem 0;
+  border: 1px solid #f3f5f9;
+}
+
+.iconbox {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+.expense-box {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.month,
+.transport {
+  background-color: #2d8ee7;
+}
+
+.total,
+.food {
+  background-color: #2cb570;
+}
+
+.education {
+  background-color: #e64593;
+}
+
+.utilities {
+  background-color: #fd9831;
+}
+
+.health {
+  background-color: red;
+}
+
+.others {
+  background-color: grey;
+}
+
+.trans,
+.entertain {
+  background-color: #5e51d1;
+}
+
+.shopping {
+  background-color: rgb(255, 89, 0);
+}
+
+.month-text {
+  color: #2d8ee7;
+}
+
+.total-price .total-text {
+  color: #2cb570;
+}
+
+.trans-text {
+  color: #5e51d1;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.summary-list {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #f3f5f9;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.total-price {
+  display: flex;
+  align-items: center;
+}
+
+.total-price span {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.expense-item {
+  border: 2px solid #f3f5f9;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.expense-title {
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.left-item {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.delete-icon {
+  border: 2px solid #f00;
+  border-radius: 7px;
+  height: 35px;
+  width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price {
+  color: #f00;
+  font-weight: 500;
+  font-size: 1.2rem;
+  /* margin-bottom: 7px; */
+}
+
+.date {
+  font-size: 0.9em;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-weight: 500;
+}
+
+.right-item {
+  display: flex;
+  gap: 1rem;
+  text-align: end;
+  align-items: center;
+}
+
+.top-filter {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+}
+
+.filter-select {
+  flex: 1 1 min(45%, 100%);
+  min-width: 0;
+  margin-bottom: 1rem;
+  outline: none;
+  height: 50px;
+  border-radius: 7px;
+  border: 2px solid #f3f5f9;
+  box-sizing: border-box;
+  padding-left: 20px;
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 min(45%, 100%);
+  min-width: 0;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}
+
+.date-filter input {
+  flex: 1;
+  min-width: 0;
+  
+  outline: none;
+  height: 50px;
+  border-radius: 7px;
+  border: 2px solid #f3f5f9;
+  box-sizing: border-box;
+  padding: 0 20px;
+}
+
+@media (max-width: 700px) {
+  .app {
+    width: 95%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-select,
+  .date-filter {
+    width: 100%;
+  }
+}
+
+/* Custom select appearance */
+.filter-select,
+.add-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1 1l5 5 5-5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.filter-select:focus,
+.add-select:focus {
+  border: 2px solid #5e51d1;
+  box-shadow: 0 0 0 3px rgba(94, 81, 209, 0.12);
+  outline: none;
+}
+

@@ -1,0 +1,55 @@
+{
+  "name": "expense-traker",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@fluentui/react-icons": "^2.0.328",
+    "@fortawesome/fontawesome-svg-core": "^7.2.0",
+    "@fortawesome/free-brands-svg-icons": "^7.2.0",
+    "@fortawesome/free-regular-svg-icons": "^7.2.0",
+    "@fortawesome/free-solid-svg-icons": "^7.2.0",
+    "@fortawesome/react-fontawesome": "^3.3.1",
+    "@iconify-react/basil": "^1.0.2",
+    "@iconify-react/boxicons": "^1.0.2",
+    "@iconify-react/ep": "^1.0.2",
+    "@iconify-react/healthicons": "^1.0.2",
+    "@iconify-react/ix": "^1.0.2",
+    "@iconify-react/material-symbols": "^1.0.18",
+    "@iconify-react/mdi": "^1.0.2",
+    "@iconify-react/mingcute": "^1.0.2",
+    "@iconify-react/qlementine-icons": "^1.0.3",
+    "@iconify-react/solar": "^1.0.2",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^13.5.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
