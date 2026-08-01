@@ -3,19 +3,41 @@ import { faWallet } from "@fortawesome/free-solid-svg-icons";
 import AddExpense from "./AddExpense";
 import Summary from "./Summary";
 import ExpenseList from "./ExpenseList";
-import { useState } from "react";
-import data from "./data";
+import { useEffect, useState } from "react";
+import { createExpense, deleteExpense, fetchExpenses } from "./expensesApi";
 
 function App() {
-  const [expenseList, setExpenseList] = useState(data);
+  const [expenseList, setExpenseList] = useState([]);
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Select Category");
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
 
+  useEffect(() => {
+    let ignore = false;
 
-  function handleAddExpense(e) {
+    async function loadExpenses() {
+      try {
+        const expenses = await fetchExpenses();
+        if (!ignore) setExpenseList(expenses);
+      } catch (error) {
+        if (!ignore) setErrorMessage(`Could not load expenses: ${error.message}`);
+      } finally {
+        if (!ignore) setIsLoading(false);
+      }
+    }
+
+    loadExpenses();
+
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  async function handleAddExpense(e) {
     e.preventDefault();
 
     const price = Number(amount);
@@ -34,25 +56,36 @@ function App() {
       return;
     }
 
-    const id = crypto.randomUUID();
-    const newExpense = {
-      id,
-      description: description.trim(),
-      category,
-      price,
-      date: new Date(date),
-    };
+    setIsSaving(true);
+    try {
+      const saved = await createExpense({
+        description: description.trim(),
+        category,
+        price,
+        date,
+      });
 
-    setExpenseList((current) => [...current, newExpense]);
-    setAmount("");
-    setDescription("");
-    setCategory("Select Category");
-    setDate(new Date().toISOString().slice(0, 10));
-    setErrorMessage("");
+      setExpenseList((current) => [...current, saved]);
+      setAmount("");
+      setDescription("");
+      setCategory("Select Category");
+      setDate(new Date().toISOString().slice(0, 10));
+      setErrorMessage("");
+    } catch (error) {
+      setErrorMessage(`Could not save expense: ${error.message}`);
+    } finally {
+      setIsSaving(false);
+    }
   }
 
-  function handleDeleteExpense(id) {
-    setExpenseList((e) => e.filter((e) => e.id !== id));
+  async function handleDeleteExpense(id) {
+    try {
+      await deleteExpense(id);
+      setExpenseList((current) => current.filter((e) => e.id !== id));
+      setErrorMessage("");
+    } catch (error) {
+      setErrorMessage(`Could not delete expense: ${error.message}`);
+    }
   }
 
   return (
@@ -70,6 +103,7 @@ function App() {
               amount={amount}
               category={category}
               date={date}
+              isSaving={isSaving}
               setDate={setDate}
               setDescription={setDescription}
               setAmount={setAmount}
@@ -83,11 +117,14 @@ function App() {
           </div>
 
           <div className="expense-list">
-            
-            <ExpenseList
-            expenseList={expenseList}
-            onDeleteExpense={handleDeleteExpense}
-          />
+            {isLoading ? (
+              <h2>Loading expenses…</h2>
+            ) : (
+              <ExpenseList
+                expenseList={expenseList}
+                onDeleteExpense={handleDeleteExpense}
+              />
+            )}
           </div>
         </div>
       </div>

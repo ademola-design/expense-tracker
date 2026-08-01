@@ -3,6 +3,7 @@ function AddExpense({
   amount,
   date,
   category,
+  isSaving,
   setCategory,
   setAmount,
   setDate,
@@ -59,7 +60,9 @@ function AddExpense({
           <option value="Health">Health</option>
           <option value="Others">Others</option>
         </select>
-        <button className="add-Btn">Add Expense</button>
+        <button className="add-Btn" disabled={isSaving}>
+          {isSaving ? "Saving..." : "Add Expense"}
+        </button>
       </form>
     </>
   );
